@@ -1,0 +1,193 @@
+/* =========================================================================
+   AK PPF SHIELD v4.0.0 — GLOBAL MOTIONSITES ENGINE & LOCKED TYPOGRAPHY
+   Zero Calligraphy | Inter Tight + Inter | 2px Gold Laser Progress Bar
+   Desktop Mobile-Drawer Kill | Floating WhatsApp Safe Clearance
+   ========================================================================= */
+:root {
+  --ak-obsidian: #08080A;
+  --ak-graphite: #131419;
+  --ak-ivory: #F6F4EF;
+  --ak-alabaster: #F5F2EB;
+  --ak-pearl: #FFFFFF;
+  --ak-gold: #DFC07D;
+  --ak-gold-deep: #B58D42;
+  --ak-gold-hi: #F2DAA0;
+  --ak-ink-dark: #0A0B0E;
+  --ak-ink-light: #F7F5F0;
+  --ak-muted-on-dark: #B8BEC9;
+  --ak-muted-on-light: #4B5260;
+  --ak-nav-h: 68px;
+  --ak-font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ak-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Ban ALL calligraphy, cursive, script, and serif italic fonts globally */
+html, body, body.ak-obsidian-body, #page, .site, .elementor, .site-content, .content-area, #ak-home-v4, #ak-m4-cinema, .cinema-scroll-track {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ak-obsidian) !important;
+  color: var(--ak-ink-light);
+  font-family: var(--ak-font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  padding-top: var(--ak-nav-h) !important;
+}
+#ak-unified-nav {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1000 !important;
+}
+.ak-scroll-laser {
+  top: var(--ak-nav-h) !important;
+  z-index: 1001 !important;
+}
+body.admin-bar #ak-unified-nav { top: 32px !important; }
+body.admin-bar .ak-scroll-laser { top: calc(var(--ak-nav-h) + 32px) !important; }
+body.admin-bar .cinema-viewport { top: calc(var(--ak-nav-h) + 32px) !important; height: calc(100dvh - var(--ak-nav-h) - 32px) !important; }
+@media (max-width: 782px) {
+  body.admin-bar #ak-unified-nav { top: 46px !important; }
+  body.admin-bar .ak-scroll-laser { top: calc(var(--ak-nav-h) + 46px) !important; }
+  body.admin-bar .cinema-viewport { top: calc(var(--ak-nav-h) + 46px) !important; height: calc(100dvh - var(--ak-nav-h) - 46px) !important; }
+}
+/* Ensure BMW M4 sticky viewport pins cleanly throughout 700vh track */
+#ak-m4-cinema .cinema-viewport {
+  position: sticky !important;
+  top: var(--ak-nav-h) !important;
+  height: calc(100vh - var(--ak-nav-h)) !important;
+  height: calc(100dvh - var(--ak-nav-h)) !important;
+}
+h1, h2, h3, h4, h5, h6, .ak-price, .ak-num, .ak-display {
+  font-family: var(--ak-font-display) !important;
+  letter-spacing: -0.03em;
+  font-style: normal !important;
+}
+p, a, button, input, select, textarea, label, li, span {
+  font-family: var(--ak-font-body);
+}
+
+/* Locked Responsive Type Scale */
+.ak-eyebrow {
+  display: inline-block;
+  font-family: var(--ak-font-display) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.ak-h1-lock { font-size: clamp(38px, 4.8vw, 62px) !important; font-weight: 800 !important; line-height: 1.04 !important; }
+.ak-h2-lock { font-size: clamp(28px, 3.2vw, 42px) !important; font-weight: 700 !important; line-height: 1.1 !important; }
+.ak-h3-lock { font-size: clamp(20px, 1.8vw, 24px) !important; font-weight: 600 !important; line-height: 1.22 !important; }
+.ak-price-lock { font-family: var(--ak-font-display) !important; font-size: clamp(28px, 2.4vw, 34px) !important; font-weight: 700 !important; font-variant-numeric: tabular-nums !important; }
+.ak-body-lock { font-size: 15.5px; line-height: 1.62; }
+
+/* Fixed 2px Liquid-Gold Scroll Progress Laser Bar directly under 68px navbar */
+.ak-scroll-laser {
+  position: fixed;
+  top: var(--ak-nav-h);
+  left: 0;
+  width: 0%;
+  height: 2px;
+  z-index: 960;
+  background: linear-gradient(90deg, #B58D42 0%, #DFC07D 55%, #F2DAA0 100%);
+  box-shadow: 0 0 10px rgba(223, 192, 125, 0.72);
+  pointer-events: none;
+}
+
+/* Smooth 0.35s Curtain Transition */
+.ak-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #08080A;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ak-curtain.is-in { opacity: 1; pointer-events: auto; }
+
+/* CRITICAL BUG FIX #1: Desktop Mobile Drawer ALWAYS hidden on >=992px */
+@media (min-width: 992px) {
+  .ak-mob-drawer,
+  #ak-mob-drawer {
+    display: none !important;
+    transform: translateX(100%) !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* CRITICAL BUG FIX #4: Floating WhatsApp Safe Clearance (Zero footer/caption/button overlap) */
+#ht-ctc-chat,
+.ht-ctc-chat,
+.ht_ctc_chat_style,
+.ctc-analytics {
+  bottom: 112px !important;
+  right: 22px !important;
+  z-index: 95 !important;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+body.ak-in-cinema #ht-ctc-chat,
+body.ak-in-cinema .ht-ctc-chat,
+body.ak-in-cinema .ht_ctc_chat_style,
+body.ak-hide-wa #ht-ctc-chat,
+body.ak-hide-wa .ht-ctc-chat,
+body.ak-hide-wa .ht_ctc_chat_style {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transform: translateY(10px) scale(0.9) !important;
+}
+@media (max-width: 767px) {
+  #ht-ctc-chat,
+  .ht-ctc-chat,
+  .ht_ctc_chat_style,
+  .ctc-analytics {
+    bottom: 186px !important;
+    right: 14px !important;
+    transform: scale(0.82) !important;
+    transform-origin: right bottom !important;
+  }
+}
+
+/* GSAP Reveal Utility Baseline */
+[data-ak-spot] {
+  position: relative;
+  --sx: 50%;
+  --sy: 50%;
+}
+[data-ak-spot]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--sx) var(--sy), rgba(223, 192, 125, 0.65), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+[data-ak-spot]:hover::after { opacity: 1; }
+
+/* Magnetic Buttons */
+[data-ak-mag] { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Lenis Recommended Helpers */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

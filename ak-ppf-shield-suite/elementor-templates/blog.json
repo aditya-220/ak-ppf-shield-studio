@@ -1,0 +1,23 @@
+{
+  "title": "AK PPF Shield — Blog & Detailing Guides",
+  "type": "page",
+  "version": "0.4",
+  "content": [
+    {
+      "id": "ak-bl-sec-1",
+      "elType": "section",
+      "settings": { "padding": { "unit": "px", "top": "110", "bottom": "72", "left": "24", "right": "24" } },
+      "elements": [
+        {
+          "id": "ak-bl-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-bl-h1", "elType": "widget", "widgetType": "heading", "settings": { "title": "Detailing Guides & Care Notes", "header_size": "h1" } },
+            { "id": "ak-bl-p",  "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Expert guides on PPF Guides, Ceramic Care, Car Maintenance, and Detailing Tips.</p>" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

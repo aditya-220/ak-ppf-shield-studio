@@ -1,0 +1,165 @@
+/* =========================================================================
+   AK PPF SHIELD v4.2.0 — AWWWARDS WEBGL, LUXURY CURSOR, SPLIT CURTAIN
+   PRELOADER & MASKED SPLIT-WORD TYPOGRAPHY LAYER
+   Keep overflow-x: clip | 60fps GPU transform/opacity only
+   ========================================================================= */
+
+/* 1. Three.js 3D WebGL Ambient Particle Field */
+#ak-webgl-dust {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 15;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  display: block;
+}
+/* Ensure light ivory/cream/paper sections paint cleanly above the dark WebGL dust */
+.akh-band-ivory, .aks-page, .akb-page, .aka-story, .akc-left {
+  position: relative;
+  z-index: 3;
+}
+.akh-band-graphite, .akh-band-obsidian, .aks-matrix-sec, .akg-page, .dp-page, .aka-hero, .aka-htl-sec, .aka-vel-bar, .akc-right, .ak-foot {
+  position: relative;
+  z-index: 2;
+}
+#ak-m4-cinema {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Custom Magnetic Luxury Cursor (Desktop pointer: fine only) */
+#ak-lux-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 192, 125, 0.78);
+  background: rgba(223, 192, 125, 0.06);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  pointer-events: none;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.22s ease,
+              border-color 0.22s ease,
+              opacity 0.22s ease;
+  will-change: transform;
+}
+#ak-lux-cursor.is-vis { opacity: 1; }
+#ak-lux-cursor.is-link {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  background: rgba(223, 192, 125, 0.14);
+  border-color: #F2DAA0;
+}
+#ak-lux-cursor.is-pill {
+  width: 74px;
+  height: 34px;
+  margin-left: -37px;
+  margin-top: -17px;
+  background: rgba(8, 8, 10, 0.86);
+  border-color: #DFC07D;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+#ak-lux-cursor span {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #F2DAA0;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  white-space: nowrap;
+}
+#ak-lux-cursor.is-pill span { opacity: 1; }
+
+@media (hover: none), (pointer: coarse), (max-width: 991px) {
+  #ak-lux-cursor { display: none !important; }
+  #ak-webgl-dust { display: none !important; }
+}
+
+/* 3. Ultra-Fast 0.9s Split-Curtain Cinema Preloader */
+#ak-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  pointer-events: all;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+html.ak-pre-skip #ak-preloader,
+#ak-preloader.is-done {
+  display: none !important;
+  pointer-events: none !important;
+}
+.ak-pre-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #08080A;
+  transition: transform 0.48s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.ak-pre-top { top: 0; }
+.ak-pre-bot { bottom: 0; }
+#ak-preloader.is-split .ak-pre-top { transform: translateY(-102%); }
+#ak-preloader.is-split .ak-pre-bot { transform: translateY(102%); }
+.ak-pre-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#ak-preloader.is-split .ak-pre-core { opacity: 0; transform: scale(0.94); }
+.ak-pre-svg { width: 58px; height: 68px; }
+.ak-pre-svg path {
+  fill: none;
+  stroke: #DFC07D;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: akPreDraw 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes akPreDraw { to { stroke-dashoffset: 0; } }
+.ak-pre-pct {
+  font-family: 'Inter Tight', sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #F2DAA0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Masked Split-Word Headline Reveals */
+.ak-sw-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.ak-sw-in {
+  display: inline-block;
+}

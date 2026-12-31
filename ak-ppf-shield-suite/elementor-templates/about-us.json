@@ -1,0 +1,23 @@
+{
+  "title": "AK PPF Shield — About Us (Clean Editorial)",
+  "type": "page",
+  "version": "0.4",
+  "content": [
+    {
+      "id": "ak-ab-sec-1",
+      "elType": "section",
+      "settings": { "padding": { "unit": "px", "top": "110", "bottom": "72", "left": "24", "right": "24" } },
+      "elements": [
+        {
+          "id": "ak-ab-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-ab-h1", "elType": "widget", "widgetType": "heading", "settings": { "title": "Engineered for Automotive Perfection.", "header_size": "h1" } },
+            { "id": "ak-ab-p",  "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>AK PPF Shield operates a dust-controlled hexagonal LED studio specializing in Self-Healing PPF, 9H/10H Ceramic Shield, Scratch-Free Screen Protector, High-Tech Foam Jet Washing, genuine OEM parts, and digital OBD diagnostics.</p>" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

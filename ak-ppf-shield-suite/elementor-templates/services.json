@@ -1,0 +1,23 @@
+{
+  "title": "AK PPF Shield — Services & Payment Stage (Aero Drift)",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": { "template": "ak-suite-blank-canvas.php" },
+  "content": [
+    {
+      "id": "ak-svc-sec-1",
+      "elType": "section",
+      "settings": { "layout": "full_width", "gap": "no" },
+      "elements": [
+        {
+          "id": "ak-svc-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-w-aero", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[ak_service_payment_stage]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

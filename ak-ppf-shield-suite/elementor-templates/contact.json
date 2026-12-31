@@ -1,0 +1,23 @@
+{
+  "title": "AK PPF Shield — Contact Us (Jaipur Studio)",
+  "type": "page",
+  "version": "0.4",
+  "content": [
+    {
+      "id": "ak-ct-sec-1",
+      "elType": "section",
+      "settings": { "padding": { "unit": "px", "top": "110", "bottom": "72", "left": "24", "right": "24" } },
+      "elements": [
+        {
+          "id": "ak-ct-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-ct-h1", "elType": "widget", "widgetType": "heading", "settings": { "title": "Visit AK PPF Shield — Jaipur Studio", "header_size": "h1" } },
+            { "id": "ak-ct-p",  "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Jaipur, Rajasthan • Call/WhatsApp: +91 89057 59381 • Mon – Sun: 9:30 AM – 8:30 PM. To pick services and pay directly, open our <a href=\"/services/\">Services &amp; Payment Stage</a>.</p>" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

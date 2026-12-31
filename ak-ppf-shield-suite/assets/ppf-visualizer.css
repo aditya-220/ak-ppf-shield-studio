@@ -1,0 +1,133 @@
+/* =========================================================================
+   AK PPF SHIELD v4.6.0 — INTERACTIVE BEFORE/AFTER PPF VISUALIZER
+   Carbon Obsidian #08080A | 24K Champagne Gold #DFC07D -> #B58D42
+   ========================================================================= */
+.akv-sec {
+  background: #08080A;
+  color: #F7F5F0;
+  padding: clamp(64px, 7vw, 100px) 0;
+  overflow-x: clip;
+}
+.akv-sec *, .akv-sec *::before, .akv-sec *::after { box-sizing: border-box; }
+.akv-in { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.akv-head { max-width: 700px; margin-bottom: 32px; }
+.akv-eye { color: #DFC07D; }
+.akv-head h2 { margin: 10px 0 12px; color: #F7F5F0; }
+.akv-sub { color: #B8BEC9; margin: 0; }
+
+.akv-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.akv-drop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(223, 192, 125, 0.55);
+  background: #111318;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.akv-drop:hover, .akv-drop.is-over { border-color: #F2DAA0; background: #171A22; }
+.akv-drop-ico {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(223, 192, 125, 0.14); color: #DFC07D;
+  display: grid; place-items: center; font-size: 20px; font-weight: 700;
+}
+.akv-drop strong { display: block; font-size: 14.5px; color: #F7F5F0; margin-bottom: 3px; }
+.akv-drop span { display: block; font-size: 12.5px; color: #B8BEC9; line-height: 1.45; }
+
+.akv-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.akv-samp-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #DFC07D; margin-right: 4px; }
+.akv-samp {
+  height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  background: #131419; border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E2E8F0; font-family: 'Inter Tight', sans-serif !important; font-size: 12.5px; font-weight: 600;
+}
+.akv-samp.is-on { background: #DFC07D; border-color: #DFC07D; color: #08080A; }
+
+.akv-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.akv-finishes, .akv-modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.akv-fin, .akv-mode, .akv-upload-new {
+  height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  background: #131419; border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E2E8F0; font-family: 'Inter Tight', sans-serif !important; font-size: 13px; font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.akv-fin.is-on {
+  background: linear-gradient(135deg, #B58D42, #DFC07D, #F2DAA0);
+  border-color: #DFC07D; color: #08080A; font-weight: 700;
+}
+.akv-mode.is-on { background: #F7F5F0; border-color: #F7F5F0; color: #08080A; }
+.akv-upload-new { border-color: rgba(223, 192, 125, 0.45); color: #DFC07D; }
+
+.akv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 580px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0C0D11;
+  border: 1px solid rgba(223, 192, 125, 0.28);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: pan-y;
+}
+.akv-stage canvas { width: 100%; height: 100%; display: block; }
+.akv-line {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+  background: linear-gradient(180deg, #F2DAA0, #DFC07D, #B58D42);
+  transform: translateX(-50%); pointer-events: none; z-index: 4;
+  box-shadow: 0 0 14px rgba(223, 192, 125, 0.85);
+}
+.akv-line span {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #08080A; border: 2px solid #DFC07D; color: #F2DAA0;
+  display: grid; place-items: center; font-size: 16px; font-weight: 700;
+}
+.akv-tag {
+  position: absolute; bottom: 16px; z-index: 3;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(12, 13, 18, 0.88); border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F7F5F0; font-family: 'Inter Tight', sans-serif !important;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  pointer-events: none;
+}
+.akv-tag.is-l { left: 16px; }
+.akv-tag.is-r { right: 16px; border-color: rgba(223, 192, 125, 0.45); color: #DFC07D; }
+
+.akv-cta-strip {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.akv-cta-wa {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 24px;
+  border-radius: 999px; background: #25D366; color: #052e16;
+  font-family: 'Inter Tight', sans-serif !important; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.akv-cta-book {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 24px;
+  border-radius: 999px; border: 1px solid rgba(223, 192, 125, 0.55); color: #DFC07D;
+  font-family: 'Inter Tight', sans-serif !important; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .akv-controls { grid-template-columns: 1fr; }
+}

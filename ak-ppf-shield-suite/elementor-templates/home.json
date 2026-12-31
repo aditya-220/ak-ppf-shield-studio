@@ -1,0 +1,24 @@
+{
+  "title": "AK PPF Shield — Home (VANTA R Hero + Studio Sections)",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": { "template": "ak-suite-blank-canvas.php" },
+  "content": [
+    {
+      "id": "ak-home-sec-1",
+      "elType": "section",
+      "settings": { "layout": "full_width", "gap": "no" },
+      "elements": [
+        {
+          "id": "ak-home-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-w-vanta", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[ak_vanta_hero]" } },
+            { "id": "ak-w-home",  "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[ak_studio_home_sections]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+/* AK PPF SHIELD v4.8.0 — Flagship Split-Screen Drag Wipe + WebGL Aura + 3-Layer Armor Reveal */
+#ak-inspection-bay {
+  position: relative;
+  background: #08080A;
+  color: #F7F5F0;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(52px, 6vw, 84px);
+  overflow-x: clip;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Hide any floating gold confetti/particle canvas on /about-us/ */
+body:has(#ak-inspection-bay) #ak-webgl-dust {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Layer 2: Lazy-loaded Three.js WebGL ambient aura behind frame */
+#akb-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+/* Layer 1: Oversized thin-outline kinetic marquee behind showcase frame */
+.akb-marquee-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.akb-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.akb-marquee-track span {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: clamp(64px, 11vw, 152px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247, 245, 240, 0.13);
+  padding-right: 48px;
+  line-height: 1;
+}
+
+.ak-um {
+  font-style: normal;
+  text-transform: none !important;
+}
+
+.akb-bay-in {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px);
+}
+
+.akb-bay-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(26px, 3.6vw, 40px);
+}
+
+.akb-bay-eye {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #DFC07D;
+  margin-bottom: 12px;
+}
+
+.akb-bay-title {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #F7F5F0;
+  margin: 0 0 14px;
+}
+
+.akb-bay-lead {
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  line-height: 1.62;
+  color: rgba(247, 245, 240, 0.72);
+  margin: 0;
+}
+
+/* Layer 3: Full-Width Split-Screen Drag Wipe Frame */
+.akb-split-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 1px solid rgba(223, 192, 125, 0.28);
+  background: #0B0C10;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.akb-split-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.akb-split-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06) translate3d(var(--px, 0px), 0, 0);
+  transition: transform 0.14s ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.akb-split-left {
+  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+  z-index: 2;
+}
+
+.akb-split-right {
+  z-index: 1;
+}
+
+/* Floating corner pills inside the frame */
+.akb-corner-pill {
+  position: absolute;
+  top: 16px;
+  z-index: 4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #F7F5F0;
+  background: rgba(8, 8, 10, 0.8);
+  border: 1px solid rgba(223, 192, 125, 0.34);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.akb-corner-pill.is-left {
+  left: 16px;
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+.akb-corner-pill.is-right {
+  right: 16px;
+  border-color: rgba(220, 38, 38, 0.55);
+}
+
+/* Champagne-Gold Vertical Divider Handle */
+.akb-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(223, 192, 125, 0.2), #DFC07D 30%, #F2DAA0 50%, #DFC07D 70%, rgba(223, 192, 125, 0.2));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.akb-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 10, 14, 0.92);
+  border: 1.5px solid #DFC07D;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(223, 192, 125, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #DFC07D;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Layer 4: Scroll-Triggered 3-Layer Armor Reveal + Counter */
+.akb-armor-sec {
+  margin-top: clamp(28px, 4vw, 42px);
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(223, 192, 125, 0.2);
+}
+
+.akb-armor-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.akb-armor-top span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.62);
+}
+
+.akb-micron-counter {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #DFC07D;
+  letter-spacing: -0.02em;
+}
+
+.akb-armor-bar-bg {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.akb-armor-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563EB, #DFC07D 52%, #DC2626);
+}
+
+.akb-armor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.akb-armor-step {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(8, 8, 10, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.akb-armor-step strong {
+  display: block;
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #F7F5F0;
+  margin-bottom: 4px;
+}
+
+.akb-armor-step p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(247, 245, 240, 0.64);
+  line-height: 1.45;
+}
+
+/* Conversion Row */
+.akb-quote-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.akb-btn-primary,
+.akb-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.akb-btn-primary {
+  background: linear-gradient(135deg, #DFC07D, #B58D42);
+  color: #08080A;
+}
+
+.akb-btn-wa {
+  background: #25D366;
+  color: #06210E;
+}
+
+.akb-btn-primary:hover,
+.akb-btn-wa:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+/* Mobile Responsive (<= 767px) */
+@media (max-width: 767px) {
+  .akb-split-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+  }
+  .akb-corner-pill {
+    top: 10px;
+    font-size: 10px;
+    padding: 5px 9px;
+  }
+  .akb-corner-pill.is-left { left: 10px; }
+  .akb-corner-pill.is-right { right: 10px; }
+  .akb-knob {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .akb-armor-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .akb-quote-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .akb-btn-primary,
+  .akb-btn-wa {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akb-split-layer img,
+  .akb-btn-primary,
+  .akb-btn-wa {
+    transition: none;
+  }
+  #akb-webgl-canvas {
+    display: none;
+  }
+}

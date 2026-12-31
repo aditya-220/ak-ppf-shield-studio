@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DFAA"/>
+      <stop offset="45%" stop-color="#DFC07D"/>
+      <stop offset="100%" stop-color="#9A722B"/>
+    </linearGradient>
+    <linearGradient id="carbonCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1C22"/>
+      <stop offset="50%" stop-color="#0C0D11"/>
+      <stop offset="100%" stop-color="#171920"/>
+    </linearGradient>
+    <linearGradient id="titaniumLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3F4B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0E1015" stop-opacity="0.1"/>
+    </linearGradient>
+    <pattern id="carbonWeave" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#0B0C10"/>
+      <path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#15171E"/>
+      <path d="M0 8h8v8H0zM8 0h8v8H8z" fill="#101218"/>
+    </pattern>
+  </defs>
+  <!-- Outer 24K Gold Beveled Shield -->
+  <path d="M256 24 L446 92 C454 95 460 103 460 112 L460 250 C460 364 374 446 256 488 C138 446 52 364 52 250 L52 112 C52 103 58 95 66 92 Z"
+        fill="url(#goldRim)"/>
+  <!-- Inner Carbon Obsidian Shield -->
+  <path d="M256 44 L428 106 C434 108 438 114 438 121 L438 248 C438 350 361 424 256 463 C151 424 74 350 74 248 L74 121 C74 114 78 108 84 106 Z"
+        fill="url(#carbonWeave)"/>
+  <!-- Machined Titanium Half Sheen -->
+  <path d="M256 44 L84 106 C78 108 74 114 74 121 L74 248 C74 350 151 424 256 463 Z"
+        fill="url(#titaniumLeft)"/>
+  <!-- Inner Gold Hairline Accent -->
+  <path d="M256 64 L412 120 L412 246 C412 336 344 402 256 438 C168 402 100 336 100 246 L100 120 Z"
+        fill="none" stroke="url(#goldRim)" stroke-width="4" stroke-opacity="0.55"/>
+  <!-- Geometric AK Monogram in 24K Champagne Gold -->
+  <path d="M142 328 L198 168 L236 168 L266 254 L232 254 L216 206 L186 292 L248 292 L260 328 Z"
+        fill="url(#goldRim)"/>
+  <path d="M276 168 L310 168 L310 236 L362 168 L402 168 L342 246 L406 328 L364 328 L310 258 L310 328 L276 328 Z"
+        fill="#F5F3EE"/>
+  <!-- Top Diamond Crown Accent -->
+  <polygon points="256,88 272,110 256,132 240,110" fill="url(#goldRim)"/>
+</svg>

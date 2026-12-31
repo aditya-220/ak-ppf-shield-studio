@@ -1,0 +1,23 @@
+{
+  "title": "AK PPF Shield — Falcon Video Sign-In",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": { "template": "ak-suite-blank-canvas.php" },
+  "content": [
+    {
+      "id": "ak-si-sec-1",
+      "elType": "section",
+      "settings": { "layout": "full_width", "gap": "no" },
+      "elements": [
+        {
+          "id": "ak-si-col-1",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            { "id": "ak-w-falcon", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[ak_falcon_signin]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+wp-config.php
+.env
+.env.*
+*.sql
+*.bak
+*.log
+*.zip
+*.key
+*.pem
+*ftp*
+*sftp*
+*credential*
+node_modules/
+.DS_Store
+README.backup.md

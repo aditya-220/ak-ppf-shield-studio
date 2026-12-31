@@ -1,0 +1,457 @@
+/* =========================================================================
+   EXACT FALCON VIDEO SIGN-IN PAGE (1464x949 pixel-locked + 3 responsive modes)
+   Font swap note: Inter / Space Grotesk stand in for FreeSans / Eloquia
+   with exact font-variation-settings support when variable fonts are present.
+   ========================================================================= */
+
+:root {
+  --fl-W: 1464;
+  --fl-H: 949;
+  --fl-photoW: 836;
+  --fl-paneW: 628;
+  --fl-cardW: 613;
+  --fl-cardH: 922;
+  --fl-ink: #000;
+  --fl-h1: #2c3343;
+  --fl-sub: #797979;
+  --fl-badge-bg: #2f2a27;
+  --fl-ph: #606060;
+  --fl-or: #5a5a5b;
+  --fl-gtext: #232424;
+  --fl-bottom: #0a0a0a;
+  --fl-btn1: #283139;
+  --fl-btn2: #293340;
+  --fl-inputFill: #fafafa;
+  --fl-inputBorder: #acacae;
+  --fl-pwFill: #f9f9f9;
+  --fl-gBorder: #c8c8ca;
+  --fl-divider: #b1b1b2;
+  --fl-page: #fefefe;
+  --fl-hl-wght: 560;
+  --fl-login-padl: -12px;
+}
+
+.fl-wrap {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  background: var(--fl-page);
+  color: var(--fl-ink);
+  font-family: "Inter", "FreeSans", system-ui, sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fl-wrap *, .fl-wrap *::before, .fl-wrap *::after { box-sizing: border-box; }
+
+.fl-frame {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-width: 100vw;
+  display: grid;
+  grid-template-columns: 57.1% 42.9%;
+  background: var(--fl-page);
+  overflow: hidden;
+}
+
+/* Left Video Stage (Falcon MP4) */
+.fl-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d0c0b;
+  overflow: hidden;
+}
+.fl-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fl-video--wide { display: none; }
+.fl-badge-float {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px 8px 11px;
+  border-radius: 999px;
+  background: rgba(11, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  z-index: 4;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.fl-badge-float::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 45%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  animation: flPillShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes flPillShimmer {
+  0%, 62% { left: -60%; opacity: 0; }
+  74% { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+.fl-mini-shield {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(225, 29, 46, 0.45));
+}
+
+/* Right Login Pane */
+.fl-pane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13.5px 15px 13.5px 0;
+  background: var(--fl-page);
+}
+
+.fl-card {
+  width: 100%;
+  height: 100%;
+  max-width: 613px;
+  max-height: 922px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px clamp(28px, 4.5vw, 68.95px) 36px clamp(28px, 4.5vw, 69.14px);
+  background: var(--fl-page);
+  perspective: 900px;
+}
+
+/* 1. Interactive 3D Layered "AK PPF Shield" Emblem (58x58px, 4 Z-layers) */
+.fl-emblem-stage {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
+  perspective: 700px;
+  display: inline-block;
+}
+.fl-emblem-3d {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+  animation: flEmblemIdle 6.2s ease-in-out infinite;
+}
+.fl-emblem-3d.is-tracking {
+  animation: none;
+}
+@keyframes flEmblemIdle {
+  0%, 100% { transform: rotateX(4deg) rotateY(-5deg) translateY(0px); }
+  50% { transform: rotateX(-5deg) rotateY(7deg) translateY(-2.5px); }
+}
+/* Layer 1: Base Chassis (translateZ 0px) */
+.fl-em-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  transform: translateZ(0px);
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
+    linear-gradient(145deg, #181A22 0%, #0B0C10 68%, #07080B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 28px -6px rgba(11, 12, 16, 0.48),
+    0 8px 22px -4px rgba(225, 29, 46, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(225, 29, 46, 0.35);
+}
+/* Layer 2: Dynamic Specular Light Glare (translateZ 6px) */
+.fl-em-glare {
+  position: absolute;
+  inset: 1px;
+  border-radius: 14px;
+  transform: translateZ(6px);
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 24%), rgba(255,255,255,0.42) 0%, rgba(225,29,46,0.22) 28%, transparent 66%);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+/* Diagonal 4.5s Metallic Light-Sweep */
+.fl-em-sweep {
+  position: absolute;
+  inset: 1px;
+  border-radius: 14px;
+  transform: translateZ(8px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.fl-em-sweep::after {
+  content: "";
+  position: absolute;
+  top: -20%; bottom: -20%; left: -75%;
+  width: 48%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.34), rgba(225,29,46,0.18), transparent);
+  transform: skewX(-22deg);
+  animation: flEmSweep 4.5s ease-in-out infinite;
+}
+@keyframes flEmSweep {
+  0%, 58% { left: -75%; opacity: 0; }
+  70% { opacity: 1; }
+  100% { left: 138%; opacity: 0; }
+}
+/* Layer 3: Floating Shield Outline (translateZ 14px) */
+.fl-em-shield {
+  position: absolute;
+  inset: 9px;
+  display: grid;
+  place-items: center;
+  transform: translateZ(14px);
+  pointer-events: none;
+}
+.fl-em-shield svg { width: 34px; height: 38px; display: block; }
+/* Layer 4: Raised "AK" Monogram (translateZ 22px) */
+.fl-em-mono {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(22px);
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 8px rgba(225, 29, 46, 0.45);
+  pointer-events: none;
+}
+
+.fl-h1 {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", "Eloquia", "Inter", sans-serif;
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--fl-h1);
+  font-weight: 600;
+  font-variation-settings: 'wght' var(--fl-hl-wght);
+}
+.fl-sub {
+  margin: 0 0 28px;
+  font-size: 14.5px;
+  color: var(--fl-sub);
+  line-height: 1.5;
+}
+
+.fl-field { margin-bottom: 14px; }
+.fl-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--fl-inputFill);
+  border: 1px solid var(--fl-inputBorder);
+  color: var(--fl-ink);
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s cubic-bezier(.22,1,.36,1), transform 0.22s cubic-bezier(.22,1,.36,1);
+}
+.fl-input--pw { background: var(--fl-pwFill); }
+.fl-input::placeholder { color: var(--fl-ph); }
+.fl-input:focus {
+  border-color: rgba(225, 29, 46, 0.75);
+  transform: translateY(-1.5px);
+  box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.12), 0 8px 18px -8px rgba(17, 19, 24, 0.22);
+}
+
+.fl-login-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: #111318;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -8px rgba(17, 19, 24, 0.45);
+  transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
+  will-change: transform;
+}
+.fl-login-btn::before {
+  content: "";
+  position: absolute;
+  top: -20%; bottom: -20%; left: -70%;
+  width: 48%;
+  background: linear-gradient(110deg, transparent, rgba(225, 29, 46, 0.42), rgba(255, 255, 255, 0.26), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.fl-login-btn:hover::before { left: 132%; }
+.fl-login-btn:hover { box-shadow: 0 14px 28px -8px rgba(225, 29, 46, 0.34), 0 10px 22px -8px rgba(17, 19, 24, 0.5); }
+.fl-login-btn:active { transform: scale(0.985) !important; }
+.fl-login-btn span, .fl-login-btn svg { position: relative; z-index: 1; }
+.fl-login-btn svg { margin-left: 2px; transition: transform 0.24s cubic-bezier(.22,1,.36,1); }
+.fl-login-btn:hover svg { transform: translateX(4px); }
+
+/* Deliberate asymmetric divider rules 205px / 204px */
+.fl-or {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--fl-or);
+  font-size: 12.5px;
+}
+.fl-or-l { width: 205px; max-width: 36%; height: 1px; background: var(--fl-divider); }
+.fl-or-r { width: 204px; max-width: 36%; height: 1px; background: var(--fl-divider); }
+
+.fl-google-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--fl-gBorder);
+  color: var(--fl-gtext);
+  font-size: 14.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  will-change: transform;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
+}
+.fl-google-btn:hover {
+  background: #f9fafb;
+  border-color: #aeb2ba;
+  box-shadow: 0 8px 18px -10px rgba(17, 19, 24, 0.22);
+}
+.fl-google-btn:active { transform: scale(0.985) !important; }
+
+/* Inline Quick Gmail Access Panel (zero-error fallback when OAuth keys pending) */
+.fl-gmail-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8f9fb;
+  border: 1px solid #d5d7dc;
+}
+.fl-gmail-panel[hidden] { display: none; }
+.fl-gmail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fl-h1);
+}
+.fl-gmail-cancel {
+  width: 24px; height: 24px;
+  border: 0; border-radius: 50%;
+  background: #e5e7eb; color: #374151;
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+}
+.fl-gmail-panel .fl-field { margin-bottom: 10px; }
+.fl-gmail-panel .fl-input { height: 44px; font-size: 14px; }
+.fl-gmail-submit { height: 44px; font-size: 14px; margin-top: 2px; }
+
+.fl-msg {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #b91c1c;
+}
+.fl-msg.is-ok { color: #047857; }
+
+.fl-bottom {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--fl-bottom);
+}
+.fl-bottom a {
+  color: var(--fl-h1);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Subtle Brand Studio Footer */
+.fl-studio-foot {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8B9098;
+  font-weight: 500;
+}
+
+.fl-name-field { display: none; }
+.fl-card.is-signup .fl-name-field { display: block; }
+
+/* entry-pending fallback guard */
+.entry-pending [data-fl-anim] { opacity: 0; transform: translateY(18px) rotateX(8deg); filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-emblem-3d, .fl-em-sweep::after, .fl-badge-float::after {
+    animation: none !important;
+  }
+  .fl-emblem-3d { transform: none !important; }
+  .fl-login-btn::before { display: none; }
+  .entry-pending [data-fl-anim] { opacity: 1; transform: none; filter: none; }
+}
+
+/* 3-Mode JS Responsive Classes */
+.fl-wrap.mode-tabport .fl-frame {
+  grid-template-columns: 1fr;
+  grid-template-rows: 38vh 1fr;
+  height: auto;
+  min-height: 100vh;
+}
+.fl-wrap.mode-tabport .fl-video--tall { display: none; }
+.fl-wrap.mode-tabport .fl-video--wide { display: block; }
+.fl-wrap.mode-tabport .fl-pane { padding: 20px; }
+.fl-wrap.mode-tabport .fl-card { padding: 28px 34px; max-height: none; }
+
+.fl-wrap.mode-phone .fl-frame {
+  grid-template-columns: 1fr;
+  grid-template-rows: 30vh 1fr;
+  height: auto;
+  min-height: 100vh;
+}
+.fl-wrap.mode-phone .fl-video--tall { display: none; }
+.fl-wrap.mode-phone .fl-video--wide { display: block; }
+.fl-wrap.mode-phone .fl-pane { padding: 12px 16px 28px; }
+.fl-wrap.mode-phone .fl-card { padding: 20px 6px; max-height: none; }
